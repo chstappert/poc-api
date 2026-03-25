@@ -1,4 +1,5 @@
 import { defineHandler } from 'nitro'
+import { useLogger } from 'evlog/nitro/v3'
 import { eq, isNull } from 'drizzle-orm'
 import { getDb } from '../db/index'
 import { apiKeys, users } from '../db/schema'
@@ -75,4 +76,9 @@ export default defineHandler(async (event) => {
     name: row.keyName,
     scopes: row.scopes,
   }
+
+  // Enrich evlog wide event with auth context
+  const log = useLogger(event)
+  log.set({ user: { id: row.userId, email: row.userEmail } })
+  log.set({ apiKey: { id: row.keyId, name: row.keyName } })
 })

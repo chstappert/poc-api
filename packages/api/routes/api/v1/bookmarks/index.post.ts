@@ -1,4 +1,5 @@
 import { defineHandler } from 'nitro'
+import { useLogger } from 'evlog/nitro/v3'
 import { eq, and } from 'drizzle-orm'
 import { getDb } from '../../../../db/index'
 import { bookmarks, bookmarkTags, tags } from '../../../../db/schema'
@@ -53,6 +54,9 @@ export default defineHandler(async (event) => {
       }
     }
   }
+
+  const log = useLogger(event)
+  log.set({ bookmark: { id: created.id, url: created.url, tags: resolvedTags } })
 
   return new Response(
     JSON.stringify({

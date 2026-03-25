@@ -1,6 +1,8 @@
 import { defineNitroConfig } from 'nitro/config'
 
 export default defineNitroConfig({
+  // evlog module is registered in vite.config.ts (required for dev mode)
+
   runtimeConfig: {
     databaseUrl: '',
     apiSecret: '',
