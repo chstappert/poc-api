@@ -1,0 +1,30 @@
+{
+  "name": "@poc-api/api",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:unit": "vitest --project unit",
+    "test:integration": "vitest --project integration",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "npx tsx db/seed.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.0",
+    "nitro": "^3.0.260311-beta",
+    "postgres": "^3.4.5",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.0",
+    "rolldown": "1.0.0-rc.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}

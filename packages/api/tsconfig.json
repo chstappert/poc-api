@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "paths": {
+      "~/*": ["./*"]
+    }
+  },
+  "include": [
+    "routes/**/*.ts",
+    "middleware/**/*.ts",
+    "plugins/**/*.ts",
+    "utils/**/*.ts",
+    "db/**/*.ts",
+    "test/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".output", ".nitro"]
+}
