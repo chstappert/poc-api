@@ -1,0 +1,14 @@
+{
+  "name": "@poc-api/root",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "dev": "pnpm --filter @poc-api/api dev",
+    "build": "pnpm --filter @poc-api/api build",
+    "test": "pnpm --filter @poc-api/api test",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt"
+  }
+}
