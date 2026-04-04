@@ -5,7 +5,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: 'http://localhost:3000',
+      apiBase: 'http://localhost:3201',
     },
   },
 

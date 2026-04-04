@@ -16,7 +16,7 @@
         :items="tagOptions"
         placeholder="All tags"
         class="w-48"
-        @update:model-value="refresh"
+        @update:model-value="onTagChange"
       />
 
       <UButton icon="i-lucide-plus" @click="showCreate = true">
@@ -52,7 +52,7 @@
                 {{ bm.title }}
               </a>
             </div>
-            <p v-if="bm.description" class="text-sm text-gray-500 mt-1 line-clamp-2">
+            <p v-if="bm.description" class="text-sm text-dimmed mt-1 line-clamp-2">
               {{ bm.description }}
             </p>
             <div class="flex items-center gap-1.5 mt-2 flex-wrap">
@@ -66,7 +66,7 @@
               >
                 {{ tag }}
               </UBadge>
-              <span class="text-xs text-gray-400 ml-2">
+              <span class="text-xs text-dimmed ml-2">
                 {{ new Date(bm.createdAt).toLocaleDateString() }}
               </span>
             </div>
@@ -102,7 +102,7 @@
       </div>
     </div>
 
-    <div v-else class="text-center py-12 text-gray-400">
+    <div v-else class="text-center py-12 text-dimmed">
       <UIcon name="i-lucide-bookmark" class="text-4xl mb-2" />
       <p>No bookmarks yet. Create your first one!</p>
     </div>
@@ -173,24 +173,20 @@ interface BookmarksResponse {
   meta: { total: number; page: number; perPage: number; totalPages: number }
 }
 
-const { isAuthenticated, apiFetch } = useAuth()
-
-// Redirect to login if no API key
-if (!isAuthenticated.value) {
-  navigateTo('/login')
-}
+const { apiFetch } = useAuth()
 
 const search = ref('')
-const selectedTag = ref('')
+const selectedTag = ref('_all')
 const page = ref(1)
 
-// Tags for filter dropdown
-const { data: tagsData } = await useAsyncData('tags', () =>
+// Use client-only fetching to avoid SSR issues with cookie-based auth
+const { data: tagsData } = useAsyncData('tags', () =>
   apiFetch<{ data: { id: string; name: string; bookmarkCount: number }[] }>('/api/v1/tags'),
+  { server: false },
 )
 
 const tagOptions = computed(() => {
-  const items = [{ label: 'All tags', value: '' }]
+  const items = [{ label: 'All tags', value: '_all' }]
   if (tagsData.value?.data) {
     for (const t of tagsData.value.data) {
       items.push({ label: `${t.name} (${t.bookmarkCount})`, value: t.name })
@@ -199,16 +195,20 @@ const tagOptions = computed(() => {
   return items
 })
 
-// Bookmarks data
-const { data: bookmarks, pending, refresh } = await useAsyncData<BookmarksResponse>(
+function onTagChange() {
+  page.value = 1
+  refresh()
+}
+
+const { data: bookmarks, pending, refresh } = useAsyncData<BookmarksResponse>(
   'bookmarks',
   () => {
     const params: Record<string, string | number> = { page: page.value, perPage: 20 }
     if (search.value) params.search = search.value
-    if (selectedTag.value) params.tag = selectedTag.value
+    if (selectedTag.value && selectedTag.value !== '_all') params.tag = selectedTag.value
     return apiFetch('/api/v1/bookmarks', { params })
   },
-  { watch: [page] },
+  { server: false, watch: [page] },
 )
 
 // Debounced search
@@ -278,7 +278,6 @@ async function saveBookmark() {
     }
     showModal.value = false
     await refresh()
-    // Also refresh tags
     await refreshNuxtData('tags')
   }
   catch (e: any) {
