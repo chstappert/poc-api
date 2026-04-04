@@ -94,6 +94,9 @@ pnpm --filter @poc-api/api db:seed   # Create test user + API key
 3. **Headers in ofetch**: `options.headers` in `onRequest` may not be a `Headers` instance — wrap with `new Headers()` before calling `.set()`.
 4. **Nuxt Icon collections**: Must install `@iconify-json/<collection>` locally or icons won't render in dev.
 5. **pnpm workspace**: `packages/*` glob automatically picks up new packages — no need to update workspace config.
+6. **Nuxt UI v3 CSS setup is NOT automatic**: The module generates `.nuxt/ui.css` but does NOT register it. You **must** create `assets/css/main.css` with `@import "tailwindcss"; @import "@nuxt/ui";` and add `css: ['~/assets/css/main.css']` to `nuxt.config.ts`. Without this, zero styles load. Also requires `tailwindcss` + `@tailwindcss/vite` as explicit devDependencies — they are peer deps, not bundled.
+7. **USelect empty value crash**: Nuxt UI v3's `<USelect>` throws if any item has `value: ''` (empty string). Use a sentinel like `'_all'` instead.
+8. **SSR + cookie-based auth**: `useAsyncData` runs on server during SSR where the API cookie isn't forwarded to external APIs. Use `{ server: false }` for client-only fetching, or proxy through Nuxt server routes.
 
 ---
 
