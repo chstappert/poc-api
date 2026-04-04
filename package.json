@@ -5,7 +5,10 @@
   "packageManager": "pnpm@10.11.0",
   "scripts": {
     "dev": "pnpm --filter @poc-api/api dev",
+    "dev:web": "pnpm --filter @poc-api/web dev",
+    "dev:all": "pnpm -r --parallel dev",
     "build": "pnpm --filter @poc-api/api build",
+    "build:web": "pnpm --filter @poc-api/web build",
     "test": "pnpm --filter @poc-api/api test",
     "check": "vp check",
     "lint": "vp lint",

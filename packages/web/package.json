@@ -1,0 +1,18 @@
+{
+  "name": "@poc-api/web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev --port 3100",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "generate": "nuxt generate"
+  },
+  "dependencies": {
+    "nuxt": "^3.17.0"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.101",
+    "@nuxt/ui": "^3.1.0"
+  }
+}
