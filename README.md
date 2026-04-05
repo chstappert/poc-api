@@ -94,15 +94,13 @@ pnpm --filter @poc-api/api db:seed       # Create dev user + API key
 
 ## Environment Variables
 
-Copy `.env.example` to `packages/api/.env`:
+Copy `.env.example` to `packages/api/.env` and adjust as needed:
 
-| Variable | Default | Description |
-|---|---|---|
-| `DATABASE_URL` | `postgresql://postgres:dev@localhost:5432/poc_api` | PostgreSQL connection string |
-| `API_SECRET` | `change-me-in-production` | Reserved for future use |
-| `RATE_LIMIT_MAX` | `100` | Max requests per 60s per API key |
+```bash
+cp .env.example packages/api/.env
+```
 
-The API also reads `NITRO_`-prefixed variants for Nitro runtime config.
+See [`.env.example`](./.env.example) for all available variables with defaults.
 
 The frontend uses Nuxt's `NUXT_PUBLIC_API_BASE` to override the API URL (defaults to `http://localhost:3200`).
 
